@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Платформер</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas" width="800" height="500"></canvas>
+        
+        <div id="ui-overlay">
+            <div class="ui-element">
+                <span>Очки: </span><span id="score">0</span>
+            </div>
+            <div class="ui-element">
+                <span>Уровень: </span><span id="level">1</span>
+            </div>
+            <div class="ui-element">
+                <span>Жизни: </span><span id="lives">3</span>
+            </div>
+        </div>
+        
+        <div id="start-screen" class="screen">
+            <h1>ПЛАТФОРМЕР</h1>
+            <div class="button-group">
+                <button id="start-button" class="game-button">Начать игру</button>
+            </div>
+            <div class="controls-info">
+                <h3>Управление:</h3>
+                <p>← → или A D - Движение</p>
+                <p>ПРОБЕЛ или W - Прыжок</p>
+                <p>F или J - Атака</p>
+                <p>P или ESC - Пауза</p>
+            </div>
+        </div>
+        
+        <div id="tutorial-screen" class="screen" style="display: none;">
+            <div class="tutorial-content">
+                <h2 id="tutorial-title">Добро пожаловать!</h2>
+                <p id="tutorial-text">Здесь будут инструкции по управлению...</p>
+                <div class="tutorial-progress">
+                    <span id="tutorial-progress">1/4</span>
+                </div>
+                <div class="button-group">
+                    <button id="next-tutorial" class="game-button">Далее</button>
+                    <button id="skip-tutorial" class="game-button secondary">Пропустить</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="pause-screen" class="screen" style="display: none;">
+            <h1>ПАУЗА</h1>
+            <div class="button-group">
+                <button id="resume-button" class="game-button">Продолжить</button>
+                <button id="restart-button-pause" class="game-button">Заново</button>
+            </div>
+            <div class="controls-info">
+                <p>Нажми P или ESC чтобы продолжить</p>
+            </div>
+        </div>
+        
+        <div id="game-over-screen" class="screen" style="display: none;">
+            <h1 id="game-over-title">ИГРА ОКОНЧЕНА</h1>
+            <p id="final-score">Ваш счет: 0</p>
+            <div class="button-group">
+                <button id="restart-button" class="game-button">Играть снова</button>
+            </div>
+        </div>
+        
+        <div id="level-complete-screen" class="screen" style="display: none;">
+            <h1>УРОВЕНЬ ПРОЙДЕН!</h1>
+            <p>Очки: <span id="level-score">0</span></p>
+            <div class="level-hint">
+                <p>✓ Собраны все монеты</p>
+                <p>✓ Уничтожены все враги</p>
+            </div>
+            <div class="button-group">
+                <button id="next-level-button" class="game-button">Следующий уровень</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

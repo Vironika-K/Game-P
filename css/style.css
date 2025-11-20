@@ -1,0 +1,235 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+}
+
+#game-container {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 3px solid #e94560;
+}
+
+#game-canvas {
+    display: block;
+    background: #1a1a2e;
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+}
+
+.ui-element {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    padding: 5px 15px;
+    background: rgba(233, 69, 96, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(26, 26, 46, 0.95);
+    color: white;
+    text-align: center;
+    z-index: 100;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #e94560, #ff6b81, #ffd166);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(233, 69, 96, 0.5);
+}
+
+h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #ffd166;
+}
+
+.button-group {
+    margin: 25px 0;
+}
+
+.game-button {
+    background: linear-gradient(135deg, #e94560, #ff6b81);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    margin: 10px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+    min-width: 200px;
+}
+
+.game-button.secondary {
+    background: linear-gradient(135deg, #6a0572, #8a0a93);
+    box-shadow: 0 5px 15px rgba(106, 5, 114, 0.4);
+}
+
+.game-button.secondary:hover {
+    background: linear-gradient(135deg, #8a0a93, #a50db0);
+}
+
+.game-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(233, 69, 96, 0.6);
+    background: linear-gradient(135deg, #ff6b81, #ff8fa3);
+}
+
+.game-button:active {
+    transform: translateY(-1px);
+}
+
+.controls-info {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    max-width: 400px;
+}
+
+.controls-info h3 {
+    margin-bottom: 15px;
+    color: #ffd166;
+}
+
+.controls-info p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+#final-score, #level-score {
+    font-size: 24px;
+    color: #ffd166;
+    margin: 15px 0;
+}
+
+/* Стили для обучения */
+.tutorial-content {
+    background: rgba(15, 52, 96, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 500px;
+    border: 2px solid #ffd166;
+}
+
+.tutorial-progress {
+    margin: 20px 0;
+    color: #ffd166;
+    font-weight: bold;
+}
+
+.level-hint {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.level-hint p {
+    margin: 5px 0;
+    color: #90ee90;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    #game-container {
+        transform: scale(0.9);
+    }
+    
+    h1 {
+        font-size: 36px;
+    }
+    
+    h2 {
+        font-size: 28px;
+    }
+    
+    .game-button {
+        padding: 12px 25px;
+        font-size: 16px;
+        min-width: 180px;
+    }
+    
+    #ui-overlay {
+        font-size: 16px;
+        padding: 10px 15px;
+    }
+    
+    .tutorial-content {
+        padding: 20px;
+        margin: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    #game-container {
+        transform: scale(0.8);
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    h2 {
+        font-size: 22px;
+    }
+    
+    .controls-info {
+        padding: 15px;
+    }
+    
+    .controls-info p {
+        font-size: 14px;
+    }
+    
+    #ui-overlay {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .ui-element {
+        margin: 2px 0;
+    }
+}
